@@ -21,9 +21,10 @@ To set up your development environment, follow these steps:
 
 To ensure your environment is set up correctly, you can run the following tests:
 
-- Using npm:
+- Run the Node unit tests from the repository root. Build first so the CLI can load the compiled common package.
 
   ```shell
+  pnpm build
   pnpm test
   ```
 
