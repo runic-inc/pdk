@@ -22,4 +22,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm test
+      # The workspace build type-checks both test trees. Transpile each file once per Jest process.
+      - run: pnpm run test --runInBand
+        env:
+          PDK_TYPECHECKED: 'true'
