@@ -13,11 +13,10 @@ const config: ContractConfig = {
             "id": 1,
             "key": "name",
             "type": "char32",
+            "visibility": "public",
             "description": "Name",
             "functionConfig": FunctionConfig.ALL,
         }
-    ],
-    "fragments": []
+    ]
 }
-
 export default config;

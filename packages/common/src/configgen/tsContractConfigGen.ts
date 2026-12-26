@@ -23,9 +23,7 @@ export class TSContractConfigGen implements Generator {
         if (schema.imageURI) {
             out += `    "imageURI": "${schema.imageURI}",\n`;
         }
-        if (schema.features && schema.features.length > 0) {
-            out += `    "features": [${schema.features.map(f => `Feature.${f.toUpperCase()}`).join(', ')}],\n`;
-        }
+        out += `    "features": [${(schema.features ?? []).map(f => `Feature.${f.toUpperCase()}`).join(', ')}],\n`;
         if (schema.fields && schema.fields.length > 0) {
             out += `    "fields": [\n`;
             out += schema.fields.map(field => this.generateFieldConfig(field)).join(',\n');
