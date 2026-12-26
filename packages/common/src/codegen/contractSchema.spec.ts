@@ -39,14 +39,8 @@ describe('contractSchemas', () => {
             fragments: []
         }
         let schema: ContractSchema = new ContractSchemaImpl(config);
-        expect(schema.storage.fields.length).toEqual(2);
-        expect(schema.storage.slots.length).toEqual(2);
-        expect(schema.storage.fields[0].key).toEqual("name");
-        expect(schema.storage.fields[1].key).toEqual("count");
-        expect(schema.storage.slots[0].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[0].fieldIDs).toEqual([1]);
-        expect(schema.storage.slots[1].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[1].fieldIDs).toEqual([2]);
+        expect(schema.storage.fields.map(field => field.key)).toStrictEqual(["name", "count"]);
+        expect(schema.storage.slots.map(slot => slot.fieldIDs)).toStrictEqual([[1], [2]]);
     });
 
     it(`should reorder fields`, () => {
@@ -66,15 +60,8 @@ describe('contractSchemas', () => {
             fragments: []
         }
         let schema: ContractSchema = new ContractSchemaImpl(config);
-        expect(schema.storage.fields.length).toEqual(3);
-        expect(schema.storage.slots.length).toEqual(2);
-        expect(schema.storage.fields[0].key).toEqual("name");
-        expect(schema.storage.fields[1].key).toEqual("count");
-        expect(schema.storage.fields[2].key).toEqual("little");
-        expect(schema.storage.slots[0].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[0].fieldIDs).toEqual([3]);
-        expect(schema.storage.slots[1].fieldIDs.length).toEqual(2);
-        expect(schema.storage.slots[1].fieldIDs).toEqual([2, 1]);
+        expect(schema.storage.fields.map(field => field.key)).toStrictEqual(["name", "count", "little"]);
+        expect(schema.storage.slots.map(slot => slot.fieldIDs)).toStrictEqual([[3], [2, 1]]);
     });
 
     it(`should pack fields well`, () => {
@@ -98,19 +85,8 @@ describe('contractSchemas', () => {
             fragments: []
         }
         let schema: ContractSchema = new ContractSchemaImpl(config);
-        expect(schema.storage.fields.length).toEqual(7);
-        expect(schema.storage.slots.length).toEqual(2);
-        expect(schema.storage.fields[0].key).toEqual("k1");
-        expect(schema.storage.fields[1].key).toEqual("k2");
-        expect(schema.storage.fields[2].key).toEqual("k3");
-        expect(schema.storage.fields[3].key).toEqual("k4");
-        expect(schema.storage.fields[4].key).toEqual("k5");
-        expect(schema.storage.fields[5].key).toEqual("k6");
-        expect(schema.storage.fields[6].key).toEqual("k7");
-        expect(schema.storage.slots[0].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[0].fieldIDs).toEqual([1]);
-        expect(schema.storage.slots[1].fieldIDs.length).toEqual(6);
-        expect(schema.storage.slots[1].fieldIDs).toEqual([2, 3, 4, 5, 6, 7]);
+        expect(schema.storage.fields.map(field => field.key)).toStrictEqual(["k1", "k2", "k3", "k4", "k5", "k6", "k7"]);
+        expect(schema.storage.slots.map(slot => slot.fieldIDs)).toStrictEqual([[1], [2, 3, 4, 5, 6, 7]]);
     });
 
     it(`should start static arrays at 0 even if they fit`, () => {
@@ -129,14 +105,8 @@ describe('contractSchemas', () => {
             fragments: []
         }
         let schema: ContractSchema = new ContractSchemaImpl(config);
-        expect(schema.storage.fields.length).toEqual(2);
-        expect(schema.storage.slots.length).toEqual(2);
-        expect(schema.storage.fields[0].key).toEqual("count");
-        expect(schema.storage.fields[1].key).toEqual("arr");
-        expect(schema.storage.slots[0].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[0].fieldIDs).toEqual([1]);
-        expect(schema.storage.slots[1].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[1].fieldIDs).toEqual([2]);
+        expect(schema.storage.fields.map(field => field.key)).toStrictEqual(["count", "arr"]);
+        expect(schema.storage.slots.map(slot => slot.fieldIDs)).toStrictEqual([[1], [2]]);
     });
 
     it(`should arrange arrays to the end`, () => {
@@ -155,14 +125,8 @@ describe('contractSchemas', () => {
             fragments: []
         }
         let schema: ContractSchema = new ContractSchemaImpl(config);
-        expect(schema.storage.fields.length).toEqual(2);
-        expect(schema.storage.slots.length).toEqual(2);
-        expect(schema.storage.fields[0].key).toEqual("count");
-        expect(schema.storage.fields[1].key).toEqual("arr");
-        expect(schema.storage.slots[0].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[0].fieldIDs).toEqual([1]);
-        expect(schema.storage.slots[1].fieldIDs.length).toEqual(1);
-        expect(schema.storage.slots[1].fieldIDs).toEqual([2]);
+        expect(schema.storage.fields.map(field => field.key)).toStrictEqual(["count", "arr"]);
+        expect(schema.storage.slots.map(slot => slot.fieldIDs)).toStrictEqual([[1], [2]]);
     });
 
     // TODO should handle char64
