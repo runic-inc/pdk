@@ -195,7 +195,7 @@ contract ArraysTest is Test {
         vm.startPrank(_scopeOwner);
         uint256 tokenId = _myContract.mint(_userAddress);
         _myContract.storeFieldu128a(tokenId, 9120938129083901283);
-        //assertEq(9120938129083901283, _myContract.loadFieldu128a(tokenId));
+        assertEq(9120938129083901283, _myContract.loadMetadata(tokenId).fieldu128a);
     }
 
     function testFieldU128b() public {
@@ -204,12 +204,4 @@ contract ArraysTest is Test {
         _myContract.storeFieldu128b(tokenId, 9120938129083901283);
         assertEq(9120938129083901283, _myContract.loadFieldu128b(tokenId));
     }
-
-    function testFieldU32() public {
-        vm.startPrank(_scopeOwner);
-        uint256 tokenId = _myContract.mint(_userAddress);
-        //_myContract.storeFieldu32(tokenId, 912093);
-        //assertEq(0, _myContract.loadFieldu32(tokenId));
-    }
 }
-

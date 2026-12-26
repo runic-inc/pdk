@@ -41,14 +41,7 @@ describe("JSONContractConfigGen", () => {
                 const generator = new JSONContractConfigGen();
                 const generatedJsonString: string = generator.gen(new ContractSchemaImpl(contractConfig));
 
-                // 3. Compare generated JSON with original JSON
-                const generatedJson = JSON.parse(generatedJsonString);
-
-                // Remove whitespace and newlines for comparison
-                const normalizedOriginal = JSON.stringify(originalJson).replace(/\s/g, '');
-                const normalizedGenerated = JSON.stringify(generatedJson).replace(/\s/g, '');
-
-                expect(normalizedGenerated).toEqual(normalizedOriginal);
+                expect(JSON.parse(generatedJsonString)).toEqual(originalJson);
             });
         }
     }
