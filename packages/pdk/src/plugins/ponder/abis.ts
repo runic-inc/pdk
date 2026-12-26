@@ -73,7 +73,6 @@ export async function generateABIs(rootDir: string) {
             }
         }
 
-        // Write the index file
         await fs.writeFile(path.join(abiDir, 'index.ts'), indexContent);
         logger.info('Successfully generated all TypeScript ABIs');
     } catch (error) {

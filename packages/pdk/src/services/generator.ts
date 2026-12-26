@@ -14,9 +14,7 @@ export class GeneratorService {
         this.lockFileManager = lockFileManager;
         // this.context = context;
         this.generatorMap = new Map();
-        // Add built-in generators
         this.addBuiltInGenerators();
-        // Add plugin generators
         this.addPluginGenerators();
     }
 

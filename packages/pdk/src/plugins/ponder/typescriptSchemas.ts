@@ -82,7 +82,6 @@ export async function generateTypescriptSchemas(rootDir: string) {
         indexContent += `};\n`;
         indexContent += `export type ContractSchemasMap = typeof ContractSchemas;\n`;
 
-        // Write the index file
         await fs.writeFile(path.join(srcDir, 'index.ts'), indexContent);
         logger.info('Successfully generated all TypeScript schemas');
     } catch (error) {

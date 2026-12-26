@@ -7,13 +7,9 @@ import useStore from '../store';
 const ContractList = () => {
     const { contractsConfig, setEditor, editor, addNewContract, contractsOrder, updateContractsOrder } = useStore();
 
-    const handleContractSort = (newOrder: string[]) => {
-        updateContractsOrder(newOrder);
-    };
-
     return (
         <div className='flex gap-[1px] text-sm ring-1 ring-muted-border relative rounded [&>:first-child]:!rounded-l [&>:first-child>:first-child>:first-child]:!rounded-l [&>:last-child]:rounded-r'>
-            <Reorder.Group values={contractsOrder} onReorder={(newOrder) => handleContractSort(newOrder)} axis='x' className='flex gap-[1px]'>
+            <Reorder.Group values={contractsOrder} onReorder={(newOrder) => updateContractsOrder(newOrder)} axis='x' className='flex gap-[1px]'>
                 {contractsOrder.map((key, i) => (
                     <Reorder.Item
                         key={key}
